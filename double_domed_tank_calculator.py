@@ -18,12 +18,10 @@ def compute(H, D):
     vol_sphere   = (4.0 / 3.0) * math.pi * r**3   # two hemispheres = 1 sphere
     total_vol_ft3 = (vol_cylinder + vol_sphere) / 1728.0
 
-    # --- Surface area (square inches → square feet) ---
-    area_cylinder = 2.0 * math.pi * r * cyl_height   # lateral wall
-    area_sphere   = 4.0 * math.pi * r**2              # two hemispherical domes
-    total_area_ft2 = (area_cylinder + area_sphere) / 144.0
+    # --- One dome surface area (hemisphere curved surface, sq in → sq ft) ---
+    dome_area_ft2 = (2.0 * math.pi * r**2) / 144.0
 
-    return cyl_height, total_vol_ft3, total_area_ft2
+    return cyl_height, total_vol_ft3, dome_area_ft2
 
 
 # ── UI callbacks ──────────────────────────────────────────────────────────────
@@ -142,12 +140,12 @@ tk.Button(btn_frame, text="  Clear  ", command=clear_fields,
 res_frame    = section(root, "Results")
 lbl_sidewall = result_row(res_frame, "Sidewall Length (cylinder):")
 lbl_volume   = result_row(res_frame, "Total Volume:")
-lbl_area     = result_row(res_frame, "Total Surface Area:")
+lbl_area     = result_row(res_frame, "Dome Surface Area (1 dome):")
 
 tk.Label(res_frame, text="", bg=FRAME_BG).pack(pady=2)
 
 # ── footer ─────────────────────────────────────────────────────────────────────
-tk.Label(root, text="Volume: cylinder + sphere  |  Surface: lateral wall + two domes",
+tk.Label(root, text="Volume: cylinder + sphere  |  Dome area: 2\u03c0r\u00b2  (one hemisphere)",
          font=F_NOTE, bg=BG, fg=MUTED).pack(pady=(4, 14))
 
 entry_H.focus()
