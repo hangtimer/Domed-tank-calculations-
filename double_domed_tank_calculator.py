@@ -18,8 +18,8 @@ def compute(H, D):
     vol_sphere   = (4.0 / 3.0) * math.pi * r**3   # two hemispheres = 1 sphere
     total_vol_ft3 = (vol_cylinder + vol_sphere) / 1728.0
 
-    # --- One dome surface area (hemisphere curved surface, sq in → sq ft) ---
-    dome_area_ft2 = (2.0 * math.pi * r**2) / 144.0
+    # --- One dome surface area: D² × π / 4 / 144 ---
+    dome_area_ft2 = D**2 * math.pi / 4.0 / 144.0
 
     return cyl_height, total_vol_ft3, dome_area_ft2
 
@@ -145,7 +145,7 @@ lbl_area     = result_row(res_frame, "Dome Surface Area (1 dome):")
 tk.Label(res_frame, text="", bg=FRAME_BG).pack(pady=2)
 
 # ── footer ─────────────────────────────────────────────────────────────────────
-tk.Label(root, text="Volume: cylinder + sphere  |  Dome area: 2\u03c0r\u00b2  (one hemisphere)",
+tk.Label(root, text="Volume: cylinder + sphere  |  Dome area: D\u00b2 \u00d7 \u03c0 / 4 / 144",
          font=F_NOTE, bg=BG, fg=MUTED).pack(pady=(4, 14))
 
 entry_H.focus()
